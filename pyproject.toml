@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=65.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "slidepack"
+dynamic = ["version"]
+description = "PDF ve PowerPoint sunumlarını görsellere dönüştürüp numaralı klasörlere bölen masaüstü uygulaması."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [
+    { name = "SlidePack contributors" },
+]
+dependencies = [
+    "PySide6>=6.6",
+    "PyMuPDF>=1.24",
+    "pywin32>=306; sys_platform == 'win32'",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pyinstaller>=6.0",
+]
+
+[project.gui-scripts]
+slidepack = "slidepack.main:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "slidepack.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+slidepack = ["assets/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
